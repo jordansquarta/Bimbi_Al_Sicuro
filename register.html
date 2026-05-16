@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registrazione - Bimbi al Sicuro</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #ff7f00 0%, #e65c00 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+    }
+    .register-box { max-width: 460px; }
+    .btn-custom { background-color: #e65c00; border-color: #e65c00; color: #fff; }
+    .btn-custom:hover { background-color: #cc5200; color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-7 col-lg-6">
+        <div class="card shadow register-box mx-auto">
+          <div class="card-body p-4">
+            <h2 class="text-center mb-4" style="color:#e65c00;">Crea il tuo account</h2>
+
+            <div id="alertBox" class="alert d-none"></div>
+
+            <div class="mb-3">
+              <label class="form-label">Nome completo</label>
+              <input type="text" id="nome" class="form-control" placeholder="Mario Rossi" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Email</label>
+              <input type="email" id="email" class="form-control" placeholder="mario@esempio.it" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Password <small class="text-muted">(min. 8 caratteri)</small></label>
+              <input type="password" id="password" class="form-control" required>
+            </div>
+            <div class="mb-4">
+              <label class="form-label">Conferma password</label>
+              <input type="password" id="conferma" class="form-control" required>
+            </div>
+
+            <button class="btn btn-custom w-100" onclick="registra()">Registrati</button>
+
+            <hr>
+            <div class="text-center">
+              <small>Hai già un account? <a href="login.html">Accedi</a></small><br>
+              <a href="index.html" class="small">← Torna al sito</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showAlert(msg, type = 'danger') {
+      const box = document.getElementById('alertBox');
+      box.textContent = msg;
+      box.className = 'alert alert-' + type;
+    }
+
+    function registra() {
+      const nome     = document.getElementById('nome').value.trim();
+      const email    = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const conferma = document.getElementById('conferma').value;
+
+      if (!nome || !email || !password || !conferma) {
+        showAlert('Compila tutti i campi.'); return;
+      }
+      if (password.length < 8) {
+        showAlert('La password deve avere almeno 8 caratteri.'); return;
+      }
+      if (password !== conferma) {
+        showAlert('Le password non coincidono.'); return;
+      }
+
+      const body = new URLSearchParams({ nome, email, password, conferma });
+
+      fetch('register.php', { method: 'POST', body })
+        .then(r => r.json())
+        .then(data => {
+          if (data.success) {
+            showAlert('Registrazione completata! Reindirizzamento…', 'success');
+            setTimeout(() => window.location.href = data.redirect, 1200);
+          } else {
+            showAlert(data.error || 'Errore sconosciuto.');
+          }
+        })
+        .catch(() => showAlert('Errore di rete. Riprova.'));
+    }
+
+    // Permetti invio con Enter
+    document.addEventListener('keydown', e => { if (e.key === 'Enter') registra(); });
+  </script>
+</body>
+</html>

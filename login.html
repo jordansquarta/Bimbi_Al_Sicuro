@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login - Bimbi al Sicuro</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #ff7f00 0%, #e65c00 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+    }
+    .login-box { max-width: 400px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-6 col-lg-5">
+        <div class="card shadow login-box">
+          <div class="card-body p-4">
+            <h2 class="text-center mb-4" style="color: #ff7f00;">Area Riservata</h2>
+
+            <!-- Messaggio errore da query string -->
+            <div id="errorAlert" class="alert alert-danger d-none">Email o password non corretti.</div>
+
+            <form action="login.php" method="POST">
+              <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" name="email" class="form-control" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input type="password" name="password" class="form-control" required>
+              </div>
+              <button type="submit" class="btn w-100" style="background-color: #e65c00; color: white;">Accedi</button>
+            </form>
+
+            <hr>
+            <div class="text-center mb-2">
+              <small>Non hai un account? <a href="register.html">Registrati</a></small>
+            </div>
+            <div class="text-center mt-3">
+              <a href="index.html">← Torna al sito</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('error')) {
+      document.getElementById('errorAlert').classList.remove('d-none');
+    }
+  </script>
+</body>
+</html>

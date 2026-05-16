@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bimbi al Sicuro</title>
+
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    html { scroll-behavior: smooth; }
+    .navbar-custom { background-color: #e65c00; }
+    .hero {
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+                  url('https://www.manitese.it/wp-content/uploads/2023/08/Cover-DamnokToek-Poipet-mani-tese-2019.jpg');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      padding: 100px 0;
+    }
+    .btn-custom { background-color: #e65c00; border-color: #e65c00; }
+    .btn-custom:hover { background-color: #cc5200; border-color: #cc5200; }
+    .text-custom { color: #ff7f00; }
+    .bg-custom { background-color: #ff7f00; }
+    .amount-btn { min-width: 80px; }
+  </style>
+</head>
+<body>
+
+  <header class="bg-custom text-white text-center py-5">
+    <div class="container">
+      <h1 class="display-4">
+        <img src="BimbiAlSicuro.png" alt="Logo Bimbi al sicuro" style="height: 1.5em; vertical-align: middle;">
+        Bimbi al Sicuro
+      </h1>
+      <p class="lead">Insieme per proteggere il futuro dei bambini</p>
+    </div>
+  </header>
+
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top">
+    <div class="container">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-between" id="navbarNav">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item"><a class="nav-link fw-bold" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link fw-bold" href="#chi-siamo">Chi Siamo</a></li>
+          <li class="nav-item"><a class="nav-link fw-bold" href="#progetti">Progetti</a></li>
+          <li class="nav-item"><a class="nav-link fw-bold" href="#dona">Dona Ora</a></li>
+          <li class="nav-item"><a class="nav-link fw-bold" href="#contatti">Contatti</a></li>
+        </ul>
+        <!-- Pulsanti login / profilo -->
+        <div class="d-flex gap-2" id="authButtons">
+          <a href="login.html" class="btn btn-light btn-sm">Accedi</a>
+          <a href="register.html" class="btn btn-outline-light btn-sm">Registrati</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <section id="home" class="hero text-center">
+    <div class="container">
+      <h1 class="display-3 mb-4">Ogni bambino merita un futuro</h1>
+      <p class="lead">Scopri come puoi fare la differenza</p>
+    </div>
+  </section>
+
+  <section id="chi-siamo" class="py-5">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <div class="card shadow">
+            <div class="card-body p-5">
+              <h2 class="text-custom mb-3">Chi Siamo</h2>
+              <p class="lead">
+                Siamo un'associazione no-profit nata con l'obiettivo di proteggere e promuovere i diritti dell'infanzia.
+                Crediamo che ogni bambino debba vivere in un ambiente sicuro, educativo e amorevole.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="progetti" class="py-5 bg-light">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <div class="card shadow">
+            <div class="card-body p-5">
+              <h2 class="text-custom mb-3">I Nostri Progetti</h2>
+              <ul class="list-group list-group-flush" id="projectList"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="dona" class="py-5">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <div class="card shadow">
+            <div class="card-body p-5">
+              <h2 class="text-custom mb-3">Dona Ora</h2>
+              <p>Una piccola donazione può cambiare una vita.</p>
+              <button class="btn btn-custom btn-lg" data-bs-toggle="modal" data-bs-target="#donationModal">
+                Clicca qui per donare
+              </button>
+              <small class="d-block mt-2 text-muted">Le tue donazioni vengono gestite in modo trasparente e sicuro</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contatti" class="py-5 bg-light">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <div class="card shadow">
+            <div class="card-body p-5" id="contactsSection">
+              <h2 class="text-custom mb-3">Contatti</h2>
+              <p><strong>Email:</strong> <a id="contactEmail" href="#">bimbialsicuro@gmail.org</a></p>
+              <p><strong>Telefono:</strong> <span id="contactPhone">+39 333 1654967</span></p>
+              <p><strong>Seguici su:</strong>
+                <a id="socialInstagram" href="#">Instagram</a> |
+                <a id="socialFacebook" href="#">Facebook</a> |
+                <a id="socialLinkedin" href="#">LinkedIn</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL DONAZIONE -->
+  <div class="modal fade" id="donationModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title text-custom">Fai una Donazione</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+
+        <div class="modal-body" id="donationForm">
+          <h5 class="mb-3">Scegli l'importo:</h5>
+          <div class="d-flex flex-wrap gap-2 mb-4" id="donationButtons"></div>
+
+          <h5 class="mb-3">Metodo di pagamento:</h5>
+          <div class="row mb-4">
+            <div class="col-md-6 mb-2">
+              <button class="btn btn-outline-primary w-100" onclick="selectPaymentMethod('card', event)">Carta di Credito</button>
+            </div>
+            <div class="col-md-6 mb-2">
+              <button class="btn btn-outline-info w-100" onclick="selectPaymentMethod('paypal', event)">PayPal</button>
+            </div>
+          </div>
+
+          <div id="cardForm" class="payment-form d-none">
+            <h5 class="mb-3">Dettagli Carta</h5>
+            <input type="text"  class="form-control mb-2" id="cardName"   placeholder="Nome e Cognome" required>
+            <input type="email" class="form-control mb-2" id="cardEmail"  placeholder="Email" required>
+            <input type="text"  class="form-control mb-2" id="cardNumber" placeholder="Numero Carta" required>
+            <div class="row">
+              <div class="col"><input type="text" class="form-control mb-2" id="cardExpiry" placeholder="MM/AA" required></div>
+              <div class="col"><input type="text" class="form-control mb-2" id="cardCvv"    placeholder="CVV" required></div>
+            </div>
+          </div>
+
+          <div id="paypalForm" class="payment-form d-none">
+            <h5 class="mb-3">Dettagli PayPal</h5>
+            <input type="text"  class="form-control mb-2" id="paypalName"  placeholder="Nome e Cognome" required>
+            <input type="email" class="form-control mb-2" id="paypalEmail" placeholder="Email PayPal" required>
+          </div>
+        </div>
+
+        <div id="successMessage" class="modal-body text-center d-none">
+          <h3 class="text-success mb-3">Grazie per la tua donazione!</h3>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="closeBtn">Chiudi</button>
+          <button type="button" class="btn btn-custom" onclick="processDonation()" id="submitBtn">Completa Donazione</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-dark text-white text-center py-4">
+    <div class="container">
+      <p class="mb-0">&copy; 2026 Bimbi al Sicuro</p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    const regexName        = /^\D{2,100}$/;
+    const regexEmail       = /\w+@[a-z]{2,}\.[a-z]{2,}$/;
+    const regexCardNumber  = /^[0-9]{16}$/;
+    const regexCardExpiry  = /^(0[1-9]|1[0-2])\/([0-9]{2})$/;
+    const regexCardCvv     = /^[0-9]{3}$/;
+
+    let selectedAmount = 0;
+    let selectedPaymentMethod = '';
+
+    // Pre-compilazione campi se utente loggato (dati iniettati via PHP sotto)
+    const loggedUser = window.__loggedUser || null;
+
+    function prefillForms() {
+      if (!loggedUser) return;
+      ['cardName','paypalName'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && !el.value) el.value = loggedUser.nome;
+      });
+      ['cardEmail','paypalEmail'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && !el.value) el.value = loggedUser.email;
+      });
+    }
+
+    document.getElementById('donationModal').addEventListener('show.bs.modal', prefillForms);
+
+    function selectAmount(amount, e) {
+      selectedAmount = amount;
+      document.querySelectorAll('.amount-btn').forEach(btn => {
+        btn.classList.remove('btn-warning');
+        btn.classList.add('btn-outline-warning');
+      });
+      e.target.classList.remove('btn-outline-warning');
+      e.target.classList.add('btn-warning');
+    }
+
+    function selectPaymentMethod(method, e) {
+      selectedPaymentMethod = method;
+      document.querySelectorAll('[onclick*="selectPaymentMethod"]').forEach(btn => {
+        btn.classList.remove('btn-primary', 'btn-info');
+        if (btn.textContent.includes('Carta')) btn.classList.add('btn-outline-primary');
+        else btn.classList.add('btn-outline-info');
+      });
+      if (method === 'card') e.target.classList.add('btn-primary');
+      else e.target.classList.add('btn-info');
+      document.querySelectorAll('.payment-form').forEach(f => f.classList.add('d-none'));
+      document.getElementById(method + 'Form').classList.remove('d-none');
+      prefillForms();
+    }
+
+    function processDonation() {
+      if (!selectedAmount || !selectedPaymentMethod) {
+        alert('Seleziona un importo e un metodo di pagamento.');
+        return;
+      }
+
+      let isValid = true;
+      let userData = {};
+
+      if (selectedPaymentMethod === 'card') {
+        const name   = document.getElementById('cardName').value.trim();
+        const email  = document.getElementById('cardEmail').value.trim();
+        const number = document.getElementById('cardNumber').value.trim();
+        const expiry = document.getElementById('cardExpiry').value.trim();
+        const cvv    = document.getElementById('cardCvv').value.trim();
+
+        if (!regexName.test(name))           { alert('Nome non valido.'); isValid = false; }
+        else if (!regexEmail.test(email))    { alert('Email non valida.'); isValid = false; }
+        else if (!regexCardNumber.test(number)) { alert('Numero carta non valido (16 cifre).'); isValid = false; }
+        else if (!regexCardExpiry.test(expiry)) { alert('Scadenza non valida (MM/AA).'); isValid = false; }
+        else if (!regexCardCvv.test(cvv))    { alert('CVV non valido.'); isValid = false; }
+        userData = { nome: name, email: email, metodo: 'Carta di Credito' };
+      }
+
+      if (selectedPaymentMethod === 'paypal') {
+        const name  = document.getElementById('paypalName').value.trim();
+        const email = document.getElementById('paypalEmail').value.trim();
+        if (!regexName.test(name))        { alert('Nome non valido.'); isValid = false; }
+        else if (!regexEmail.test(email)) { alert('Email PayPal non valida.'); isValid = false; }
+        userData = { nome: name, email: email, metodo: 'PayPal' };
+      }
+
+      if (!isValid) return;
+
+      const now = new Date();
+      const report = {
+        nome: userData.nome,
+        email: userData.email,
+        importo: selectedAmount + '€',
+        metodo_pagamento: userData.metodo,
+        data_donazione: now.toLocaleDateString(),
+        ora_donazione: now.toLocaleTimeString()
+      };
+
+      const blob = new Blob([JSON.stringify(report, null, 2)], { type: 'application/json' });
+      const url  = URL.createObjectURL(blob);
+      const a    = document.createElement('a');
+      a.href = url; a.download = 'reportDonazione.json'; a.click();
+      URL.revokeObjectURL(url);
+
+      fetch('send_email.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: `nome=${encodeURIComponent(userData.nome)}&email=${encodeURIComponent(userData.email)}&importo=${selectedAmount}&metodo=${encodeURIComponent(userData.metodo)}`
+      })
+      .then(r => r.json())
+      .then(data => {
+        if (data.success) {
+          document.getElementById('donationForm').classList.add('d-none');
+          document.getElementById('successMessage').classList.remove('d-none');
+          document.getElementById('submitBtn').classList.add('d-none');
+        } else {
+          alert('Errore: ' + (data.error || 'Riprova più tardi.'));
+        }
+      })
+      .catch(() => alert('Errore di rete. Riprova.'));
+    }
+
+    document.getElementById('donationModal').addEventListener('hidden.bs.modal', () => {
+      document.getElementById('donationForm').classList.remove('d-none');
+      document.getElementById('successMessage').classList.add('d-none');
+      document.getElementById('submitBtn').classList.remove('d-none');
+      document.querySelectorAll('.payment-form').forEach(f => f.classList.add('d-none'));
+      document.querySelectorAll('input').forEach(i => i.value = '');
+      selectedAmount = 0;
+      selectedPaymentMethod = '';
+    });
+
+    // ── Carica dati da JSON ────────────────────────────────────
+    window.addEventListener('DOMContentLoaded', () => {
+      fetch('donations.json')
+        .then(r => r.json())
+        .then(d => {
+          const container = document.getElementById('donationButtons');
+          d.donationAmounts.forEach(amount => {
+            const btn = document.createElement('button');
+            btn.className = 'btn btn-outline-warning amount-btn';
+            btn.textContent = amount + '€';
+            btn.onclick = e => selectAmount(amount, e);
+            container.appendChild(btn);
+          });
+        });
+
+      fetch('projects.json')
+        .then(r => r.json())
+        .then(data => {
+          const list = document.getElementById('projectList');
+          data.projects.forEach(p => {
+            const li = document.createElement('li');
+            li.className = 'list-group-item';
+            li.innerHTML = `<strong>${p.title}</strong> – ${p.description}`;
+            list.appendChild(li);
+          });
+        });
+
+      fetch('contacts.json')
+        .then(r => r.json())
+        .then(c => {
+          document.getElementById('contactEmail').textContent = c.email;
+          document.getElementById('contactEmail').href = 'mailto:' + c.email;
+          document.getElementById('contactPhone').textContent = c.phone;
+          document.getElementById('socialInstagram').href = c.socials.instagram;
+          document.getElementById('socialFacebook').href = c.socials.facebook;
+          document.getElementById('socialLinkedin').href = c.socials.linkedin;
+        });
+
+      // Aggiorna navbar in base a sessione PHP (via endpoint leggero)
+      fetch('session_info.php')
+        .then(r => r.json())
+        .then(s => {
+          if (s.logged) {
+            window.__loggedUser = { nome: s.nome, email: s.email };
+            const btn = document.getElementById('authButtons');
+            if (s.ruolo === 'admin') {
+              btn.innerHTML = `<span class="text-white me-2 small align-self-center">Ciao, ${s.nome}!</span>
+                               <a href="dashboard.php" class="btn btn-light btn-sm me-1">Dashboard</a>
+                               <a href="logout.php" class="btn btn-outline-light btn-sm">Logout</a>`;
+            } else {
+              btn.innerHTML = `<span class="text-white me-2 small align-self-center">Ciao, ${s.nome}!</span>
+                               <a href="profilo.php" class="btn btn-light btn-sm me-1">Il mio Profilo</a>
+                               <a href="logout.php" class="btn btn-outline-light btn-sm">Logout</a>`;
+            }
+          }
+        })
+        .catch(() => {}); // endpoint opzionale
+    });
+  </script>
+</body>
+</html>

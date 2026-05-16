@@ -1,0 +1,20 @@
+{
+  "projects": [
+    {
+      "title": "Scuola per Tutti",
+      "description": "Costruzione di aule scolastiche in zone rurali"
+    },
+    {
+      "title": "Protezione Bambini",
+      "description": "Supporto legale e psicologico per minori in difficoltà"
+    },
+    {
+      "title": "Alimentazione Sicura",
+      "description": "Distribuzione di pasti sani nelle periferie urbane"
+    },
+    {
+      "title": "Spazio Giochi",
+      "description": "Creazione di aree sicure e ricreative nei quartieri a rischio"
+    }
+  ]
+}
