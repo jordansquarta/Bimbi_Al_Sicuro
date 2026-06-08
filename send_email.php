@@ -51,13 +51,13 @@ try {
     $mail->isSMTP();
     $mail->Host       = 'smtp.gmail.com';
     $mail->SMTPAuth   = true;
-    $mail->Username   = 'jordansquarta@gmail.com';
-    $mail->Password   = 'sibz wdor kxxt kgpp';
+    $mail->Username   = 'bimbialsicuro26@gmail.com';
+    $mail->Password   = 'hjzp ouhz rrrh oqdc';
     $mail->SMTPSecure = 'tls';
     $mail->Port       = 587;
     $mail->CharSet    = 'UTF-8';
 
-    $mail->setFrom('jordansquarta@gmail.com', 'Bimbi al Sicuro');
+    $mail->setFrom('bimbialsicuro26@gmail.com', 'Bimbi al Sicuro');
     $mail->addAddress($email, $nome);
 
     $mail->isHTML(true);
